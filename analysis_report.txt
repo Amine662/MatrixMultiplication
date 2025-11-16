@@ -1,0 +1,168 @@
+================================================================================
+MATRIX MULTIPLICATION PARALLELIZATION ANALYSIS REPORT
+================================================================================
+
+
+================================================================================
+MATRIX SIZE: 128x128
+================================================================================
+
+Sequential Time (1 thread): 3.078 ms
+
+STATIC SCHEDULING:
+--------------------------------------------------------------------------------
+Threads    Time (ms)       Speedup      Efficiency  
+--------------------------------------------------------------------------------
+1.0        2.478           1.242        1.242       
+4.0        2.146           1.911        0.478       
+8.0        3.077           1.600        0.200       
+12.0       3.211           1.450        0.121       
+16.0       4.232           1.098        0.069       
+
+DYNAMIC SCHEDULING (Best Chunk Size):
+--------------------------------------------------------------------------------
+Threads    Chunk      Time (ms)       Speedup      Efficiency  
+--------------------------------------------------------------------------------
+4.0        4.0        1.867           2.751        0.688       
+8.0        4.0        1.861           2.714        0.339       
+12.0       16.0       3.969           1.699        0.142       
+16.0       4.0        4.114           1.336        0.084       
+
+================================================================================
+MATRIX SIZE: 256x256
+================================================================================
+
+Sequential Time (1 thread): 26.877 ms
+
+STATIC SCHEDULING:
+--------------------------------------------------------------------------------
+Threads    Time (ms)       Speedup      Efficiency  
+--------------------------------------------------------------------------------
+1.0        39.472          0.681        0.681       
+4.0        8.516           2.346        0.587       
+8.0        6.727           3.660        0.458       
+12.0       5.982           3.717        0.310       
+16.0       6.100           4.236        0.265       
+
+DYNAMIC SCHEDULING (Best Chunk Size):
+--------------------------------------------------------------------------------
+Threads    Chunk      Time (ms)       Speedup      Efficiency  
+--------------------------------------------------------------------------------
+4.0        32.0       8.033           3.110        0.778       
+8.0        1.0        6.041           4.747        0.593       
+12.0       1.0        5.395           4.309        0.359       
+16.0       4.0        5.237           4.477        0.280       
+
+================================================================================
+MATRIX SIZE: 512x512
+================================================================================
+
+Sequential Time (1 thread): 163.988 ms
+
+STATIC SCHEDULING:
+--------------------------------------------------------------------------------
+Threads    Time (ms)       Speedup      Efficiency  
+--------------------------------------------------------------------------------
+1.0        152.571         1.075        1.075       
+4.0        134.598         1.575        0.394       
+8.0        88.750          2.917        0.365       
+12.0       72.417          3.598        0.300       
+16.0       54.161          3.312        0.207       
+
+DYNAMIC SCHEDULING (Best Chunk Size):
+--------------------------------------------------------------------------------
+Threads    Chunk      Time (ms)       Speedup      Efficiency  
+--------------------------------------------------------------------------------
+4.0        16.0       85.909          2.232        0.558       
+8.0        8.0        62.182          3.878        0.485       
+12.0       4.0        53.179          3.606        0.300       
+16.0       16.0       63.982          3.234        0.202       
+
+================================================================================
+MATRIX SIZE: 1024x1024
+================================================================================
+
+Sequential Time (1 thread): 3039.219 ms
+
+STATIC SCHEDULING:
+--------------------------------------------------------------------------------
+Threads    Time (ms)       Speedup      Efficiency  
+--------------------------------------------------------------------------------
+1.0        2492.602        1.219        1.219       
+4.0        1702.458        1.614        0.403       
+8.0        1849.352        1.742        0.218       
+12.0       1777.389        2.170        0.181       
+16.0       2286.835        1.820        0.114       
+
+DYNAMIC SCHEDULING (Best Chunk Size):
+--------------------------------------------------------------------------------
+Threads    Chunk      Time (ms)       Speedup      Efficiency  
+--------------------------------------------------------------------------------
+4.0        4.0        1437.471        1.794        0.449       
+8.0        4.0        1461.289        1.556        0.195       
+12.0       32.0       1780.155        1.465        0.122       
+16.0       8.0        2283.842        1.448        0.091       
+
+================================================================================
+MATRIX SIZE: 2048x2048
+================================================================================
+
+Sequential Time (1 thread): 47946.863 ms
+
+STATIC SCHEDULING:
+--------------------------------------------------------------------------------
+Threads    Time (ms)       Speedup      Efficiency  
+--------------------------------------------------------------------------------
+1.0        60799.549       0.789        0.789       
+4.0        20744.366       1.734        0.433       
+8.0        21445.711       1.722        0.215       
+12.0       21561.815       1.706        0.142       
+16.0       23090.217       1.552        0.097       
+
+DYNAMIC SCHEDULING (Best Chunk Size):
+--------------------------------------------------------------------------------
+Threads    Chunk      Time (ms)       Speedup      Efficiency  
+--------------------------------------------------------------------------------
+4.0        1.0        20726.033       2.161        0.540       
+8.0        1.0        21506.080       1.763        0.220       
+12.0       1.0        24634.195       3.282        0.273       
+16.0       4.0        25322.863       1.661        0.104       
+
+================================================================================
+SCALING BEHAVIOR ANALYSIS
+================================================================================
+
+
+Key Observations:
+
+1. Speedup generally increases with the number of threads, but may plateau or decrease
+   beyond a certain point due to:
+   - Overhead from thread creation and synchronization
+   - Memory bandwidth limitations
+   - Cache contention
+   - Load imbalance (especially with static scheduling)
+
+2. Larger matrices typically show better scaling because:
+   - More computation per thread reduces relative overhead
+   - Better cache utilization
+   - More work to distribute
+
+3. Static vs Dynamic Scheduling:
+   - Static: Lower overhead, but may have load imbalance
+   - Dynamic: Higher overhead, but better load balancing, especially with smaller chunks
+
+4. Chunk Size (Dynamic Scheduling):
+   - Smaller chunks: Better load balancing, but higher synchronization overhead
+   - Larger chunks: Lower overhead, but potential load imbalance
+   - Optimal chunk size depends on matrix size and number of threads
+
+5. Efficiency typically decreases as thread count increases due to:
+   - Amdahl's Law: Sequential portions limit speedup
+   - Overhead from parallelization
+   - Resource contention
+
+Expected Behavior:
+- Speedup should be sub-linear (less than ideal)
+- Efficiency should decrease with more threads
+- Larger matrices should show better scaling
+- Dynamic scheduling with appropriate chunk size may outperform static for some cases
